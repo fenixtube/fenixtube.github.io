@@ -45,7 +45,7 @@ function loginHtml(errorMessage = '') {
       <div class="login-card__head">
         <div class="eyebrow">${icon('lock', { size: 14 })} Acesso do dono do canal</div>
         <h2 id="loginTitle">Conectar ao GitHub</h2>
-        <p>Use um token de acesso pessoal da conta <strong>@${CONFIG.owner}</strong> com permissão de escrita no repositório do site.</p>
+        <p>Use um token fine-grained com permissão de escrita no repositório <code>${CONFIG.owner}/${CONFIG.repo}</code> do site.</p>
       </div>
 
       <div class="form-error" data-login-error role="alert"${errorMessage ? '' : ' hidden'}>
@@ -73,11 +73,11 @@ function loginHtml(errorMessage = '') {
       <details class="token-help" open>
         <summary>${icon('info', { size: 16 })} Como criar o token em 1 minuto</summary>
         <ol>
-          <li>Abra a página de <a href="${CONFIG.tokenUrl}" target="_blank" rel="noopener noreferrer">criação de token no GitHub ${icon('external', { size: 12 })}</a> logado como <strong>@${CONFIG.owner}</strong>.</li>
-          <li>Dê um nome como <strong>Fênix Tube Studio</strong> e escolha a validade (ex.: 90 dias ou 1 ano).</li>
+          <li>Abra a página de <a href="${CONFIG.tokenUrl}" target="_blank" rel="noopener noreferrer">criação de token no GitHub ${icon('external', { size: 12 })}</a> logado na sua conta (ex.: <strong>@fenixflix</strong>).</li>
+          <li>Em <em>Resource owner</em>, selecione <code>${CONFIG.owner}</code>. Dê um nome como <strong>Fênix Tube Studio</strong> e escolha a validade (ex.: 90 dias ou 1 ano).</li>
           <li>Em <em>Repository access</em>, escolha <strong>Only select repositories</strong> e marque <code>${CONFIG.owner}/${CONFIG.repo}</code>.</li>
           <li>Em <em>Repository permissions</em>, mude <strong>Contents</strong> para <strong>Read and write</strong>.</li>
-          <li>Clique em <strong>Generate token</strong>, copie o token e cole no campo acima.</li>
+          <li>Clique em <strong>Generate token</strong>, copie o token e cole no campo acima. Se a organização pedir aprovação do token, aprove-o no GitHub.</li>
         </ol>
       </details>
 

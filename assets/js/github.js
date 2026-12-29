@@ -109,7 +109,7 @@ function mapGitHubError(status, info) {
     return 'O GitHub negou a operação (403). Verifique as permissões do token: "Contents: Read and write" neste repositório.';
   }
   if (status === 404) {
-    return 'Repositório ou arquivo não encontrado. Verifique se o token tem acesso a fenixflix/fenixflix.github.io.';
+    return `Repositório ou arquivo não encontrado. Verifique se o token fine-grained foi criado com Resource owner ${CONFIG.owner} e acesso a ${CONFIG.owner}/${CONFIG.repo}.`;
   }
   if (status === 409) {
     return 'O repositório está vazio ou houve um conflito. Tente novamente em instantes.';
@@ -177,7 +177,7 @@ export async function verifyToken(rawToken) {
   const canWrite = Boolean(permissions.push || permissions.admin || permissions.maintain);
   if (!canWrite) {
     throw new GitHubError(
-      'Este token não tem permissão de escrita no repositório fenixflix/fenixflix.github.io. Gere o token com "Contents: Read and write".',
+      `Este token não tem permissão de escrita no repositório ${CONFIG.owner}/${CONFIG.repo}. Gere o token com "Contents: Read and write".`,
       { status: 403 },
     );
   }

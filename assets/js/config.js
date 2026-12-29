@@ -5,15 +5,15 @@
 export const CONFIG = Object.freeze({
   siteName: 'Fênix Tube',
   tagline: 'Vídeos que acendem.',
-  version: '1.1.0',
+  version: '1.2.0',
 
-  owner: 'fenixflix',
-  repo: 'fenixflix.github.io',
+  owner: 'fenixtube',
+  repo: 'fenixtube.github.io',
   branch: 'main',
   contentPath: 'data/content.json',
 
-  repoUrl: 'https://github.com/fenixflix/fenixflix.github.io',
-  pagesUrl: 'https://fenixflix.github.io/',
+  repoUrl: 'https://github.com/fenixtube/fenixtube.github.io',
+  pagesUrl: 'https://fenixtube.github.io/',
   profileUrl: 'https://github.com/fenixflix',
   tokenUrl: 'https://github.com/settings/personal-access-tokens/new',
 

@@ -1,13 +1,13 @@
 # Fênix Tube
 
 Site de vídeos estático do canal **Fênix Flix**, publicado no GitHub Pages em
-**[fenixflix.github.io](https://fenixflix.github.io/)**. O visual usa o **tema
+**[fenixtube.github.io](https://fenixtube.github.io/)**. O visual usa o **tema
 Firebrick** (inspirado no add-on Fênix Flix), com tema escuro por padrão, tema
 claro opcional e um **Estúdio** no próprio navegador para publicar, editar e
 excluir vídeos sem precisar mexer em código.
 
-- Site: https://fenixflix.github.io/
-- Repositório: https://github.com/fenixflix/fenixflix.github.io
+- Site: https://fenixtube.github.io/
+- Repositório: https://github.com/fenixtube/fenixtube.github.io
 - Catálogo: [`data/content.json`](data/content.json)
 - Add-on Fênix Flix (projeto separado): https://fenixflix.github.io/team-fenix/
 
@@ -27,17 +27,19 @@ excluir vídeos sem precisar mexer em código.
 
 ## Como publicar um vídeo (Estúdio)
 
-1. Acesse **https://fenixflix.github.io/studio** e clique em conectar.
+1. Acesse **https://fenixtube.github.io/studio** e clique em conectar.
 2. Crie um **token fine-grained** na página
    [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new)
-   logado na conta **@fenixflix**:
+   logado na sua conta do GitHub (ex.: **@fenixflix**):
+   - **Resource owner:** selecione a organização **`fenixtube`**.
    - **Token name:** `Fênix Tube Studio` (ou outro nome de sua preferência).
    - **Expiration:** escolha uma validade (ex.: 90 dias ou 1 ano).
    - **Repository access:** `Only select repositories` →
-     `fenixflix/fenixflix.github.io`.
+     `fenixtube/fenixtube.github.io`.
    - **Repository permissions:** `Contents` → **Read and write** (o GitHub marca
      `Metadata: Read-only` automaticamente).
-   - Gere o token, copie e cole no Estúdio.
+   - Gere o token, copie e cole no Estúdio. Se a organização exigir aprovação de
+     tokens fine-grained, aprove o token no GitHub antes de conectar.
 3. No Estúdio, clique em **Novo vídeo**, preencha título, descrição, categoria,
    duração e tags, escolha a origem e publique.
 
@@ -206,6 +208,7 @@ navegação interna, mas não faz o fallback de rotas diretas.
   armazenamento local do navegador de quem conectou o Estúdio.
 - Todo texto do catálogo é escapado antes de ser inserido no HTML; URLs de
   imagem, vídeo e links do canal são validadas antes do uso.
-- Para publicar, use um token fine-grained com acesso apenas ao repositório
-  `fenixflix/fenixflix.github.io` e permissão `Contents: Read and write`.
+- Para publicar, use um token fine-grained com `Resource owner` `fenixtube`,
+  acesso apenas ao repositório `fenixtube/fenixtube.github.io` e permissão
+  `Contents: Read and write`.
 - O site não usa cookies, analytics ou fontes externas.
