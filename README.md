@@ -107,8 +107,8 @@ vez no Estúdio pelo botão **Remover demonstrações**.
 │   │   ├── studio-auth.js  # login e sincronização do Estúdio
 │   │   ├── utils.js        # utilidades, URLs de vídeo, conteúdo
 │   │   └── views/          # telas públicas e do Estúdio
-│   ├── avatar.svg          # avatar padrão do canal
-│   ├── banner.svg          # capa padrão do canal
+│   ├── avatar.jpg          # avatar padrão do canal (arte Team Fênix)
+│   ├── banner.jpg          # capa padrão do canal (arte Fênix)
 │   ├── og-image.png        # imagem de compartilhamento (1200×630)
 │   └── apple-touch-icon.png
 ├── media/                  # criado automaticamente ao enviar arquivos
@@ -150,8 +150,8 @@ O arquivo `data/content.json` pode ser editado diretamente no GitHub. O schema �
     "name": "Fênix Flix",
     "handle": "@fenixflix",
     "bio": "Texto da bio",
-    "avatar": "/assets/avatar.svg",
-    "banner": "/assets/banner.svg",
+    "avatar": "/assets/avatar.jpg",
+    "banner": "/assets/banner.jpg",
     "links": [
       { "label": "GitHub", "url": "https://github.com/fenixflix" }
     ]

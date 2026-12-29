@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T12:00:00.000Z",
+  "updatedAt": "2026-12-29T18:38:00.000Z",
   "channel": {
     "name": "Fênix Flix",
     "handle": "@fenixflix",
     "bio": "Canal oficial de Fênix Flix no Fênix Tube. Tutoriais, novidades e vídeos especiais — tudo em um só lugar.",
-    "avatar": "/assets/avatar.svg",
-    "banner": "/assets/banner.svg",
+    "avatar": "/assets/avatar.jpg",
+    "banner": "/assets/banner.jpg",
     "links": [
       {
         "label": "GitHub",

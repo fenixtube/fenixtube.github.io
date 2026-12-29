@@ -5,7 +5,7 @@
 export const CONFIG = Object.freeze({
   siteName: 'Fênix Tube',
   tagline: 'Vídeos que acendem.',
-  version: '1.3.0',
+  version: '1.4.0',
 
   owner: 'fenixtube',
   repo: 'fenixtube.github.io',
@@ -20,8 +20,8 @@ export const CONFIG = Object.freeze({
   maxVideoUploadMb: 50,
   maxImageUploadMb: 5,
 
-  defaultAvatar: '/assets/avatar.svg',
-  defaultBanner: '/assets/banner.svg',
+  defaultAvatar: '/assets/avatar.jpg',
+  defaultBanner: '/assets/banner.jpg',
 
   categorySuggestions: [
     'Tutoriais',

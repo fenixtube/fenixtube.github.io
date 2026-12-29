@@ -127,7 +127,7 @@ function shellHtml() {
       <a class="btn btn-soft topbar__upload" href="/studio/novo" title="Publicar vídeo">${icon('upload', { size: 18 })}<span>Enviar vídeo</span></a>
       <button type="button" class="icon-btn topbar__theme" data-theme-toggle aria-label="Ativar tema claro" title="Ativar tema claro"><span data-theme-icon>${icon('sun', { size: 20 })}</span></button>
       <a class="topbar__avatar" id="headerAvatarLink" href="/studio" aria-label="Abrir o Estúdio" title="Estúdio">
-        <img id="headerAvatar" src="/assets/avatar.svg" data-fallback="/assets/avatar.svg" alt="" width="36" height="36">
+        <img id="headerAvatar" src="/assets/avatar.jpg" data-fallback="/assets/avatar.jpg" alt="" width="36" height="36">
       </a>
     </div>
   </header>

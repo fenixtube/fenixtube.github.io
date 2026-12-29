@@ -51,13 +51,13 @@ function channelFormHtml(channel, login) {
             </div>
             <div class="field">
               <label for="chAvatar">URL da foto do canal <span class="opt">(opcional)</span></label>
-              <input id="chAvatar" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="${escapeAttr(channel.avatar === CONFIG.defaultAvatar ? '' : channel.avatar)}" placeholder="/assets/avatar.svg ou https://…/avatar.jpg">
+              <input id="chAvatar" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="${escapeAttr(channel.avatar === CONFIG.defaultAvatar ? '' : channel.avatar)}" placeholder="/assets/avatar.jpg ou https://…/avatar.jpg">
               <span class="field-hint">Deixe em branco para usar o emblema padrão do Fênix Tube. Aceita link https:// ou caminho interno do site.</span>
               <div class="field-foot"><span class="field-error" data-error-for="avatar"></span></div>
             </div>
             <div class="field">
               <label for="chBanner">URL da capa do canal <span class="opt">(opcional)</span></label>
-              <input id="chBanner" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="${escapeAttr(channel.banner === CONFIG.defaultBanner ? '' : channel.banner)}" placeholder="/assets/banner.svg ou https://…/banner.jpg">
+              <input id="chBanner" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="${escapeAttr(channel.banner === CONFIG.defaultBanner ? '' : channel.banner)}" placeholder="/assets/banner.jpg ou https://…/banner.jpg">
               <span class="field-hint">Deixe em branco para usar a arte padrão. Recomendado: imagem larga (ex.: 1600 × 400 px). Os links externos do canal ficam em <code>data/content.json</code>, no campo <code>channel.links</code>.</span>
               <div class="field-foot"><span class="field-error" data-error-for="banner"></span></div>
             </div>
