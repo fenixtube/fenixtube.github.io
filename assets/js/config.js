@@ -5,7 +5,7 @@
 export const CONFIG = Object.freeze({
   siteName: 'Fênix Tube',
   tagline: 'Vídeos que acendem.',
-  version: '1.2.0',
+  version: '1.3.0',
 
   owner: 'fenixtube',
   repo: 'fenixtube.github.io',
@@ -13,7 +13,7 @@ export const CONFIG = Object.freeze({
   contentPath: 'data/content.json',
 
   repoUrl: 'https://github.com/fenixtube/fenixtube.github.io',
-  pagesUrl: 'https://fenixtube.github.io/',
+  pagesUrl: 'https://fenixtube.duckdns.org/',
   profileUrl: 'https://github.com/fenixflix',
   tokenUrl: 'https://github.com/settings/personal-access-tokens/new',
 

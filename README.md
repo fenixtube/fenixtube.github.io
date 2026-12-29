@@ -1,12 +1,13 @@
 # Fênix Tube
 
 Site de vídeos estático do canal **Fênix Flix**, publicado no GitHub Pages em
-**[fenixtube.github.io](https://fenixtube.github.io/)**. O visual usa o **tema
-Firebrick** (inspirado no add-on Fênix Flix), com tema escuro por padrão, tema
-claro opcional e um **Estúdio** no próprio navegador para publicar, editar e
-excluir vídeos sem precisar mexer em código.
+**[fenixtube.duckdns.org](https://fenixtube.duckdns.org/)** (o endereço
+`fenixtube.github.io` redireciona para o domínio personalizado). O visual usa o
+**tema Firebrick** (inspirado no add-on Fênix Flix), com tema escuro por padrão,
+tema claro opcional e um **Estúdio** no próprio navegador para publicar, editar
+e excluir vídeos sem precisar mexer em código.
 
-- Site: https://fenixtube.github.io/
+- Site: https://fenixtube.duckdns.org/
 - Repositório: https://github.com/fenixtube/fenixtube.github.io
 - Catálogo: [`data/content.json`](data/content.json)
 - Add-on Fênix Flix (projeto separado): https://fenixflix.github.io/team-fenix/
@@ -27,7 +28,7 @@ excluir vídeos sem precisar mexer em código.
 
 ## Como publicar um vídeo (Estúdio)
 
-1. Acesse **https://fenixtube.github.io/studio** e clique em conectar.
+1. Acesse **https://fenixtube.duckdns.org/studio** e clique em conectar.
 2. Crie um **token fine-grained** na página
    [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new)
    logado na sua conta do GitHub (ex.: **@fenixflix**):
