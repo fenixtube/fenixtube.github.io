@@ -446,6 +446,14 @@ code {
   box-shadow: 0 4px 12px rgba(139, 0, 0, 0.36);
 }
 
+.badge-short {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(8, 8, 14, 0.72);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
 .badge-category {
   background: var(--accent-soft);
   color: var(--accent-text);

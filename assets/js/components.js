@@ -4,6 +4,7 @@ import {
   escapeHtml,
   escapeAttr,
   thumbnailInfo,
+  isVerticalVideo,
   formatDuration,
   formatRelativeDate,
   formatDateShort,
@@ -44,13 +45,19 @@ export function videoCard(video, channel, { showCategory = true } = {}) {
   const thumb = thumbnailInfo(video);
   const duration = formatDuration(video.duration);
   const category = cleanText(video.category, 40);
+  const vertical = isVerticalVideo(video);
+  const flag = video.demo
+    ? '<span class="video-card__flag badge badge-demo">Demonstração</span>'
+    : vertical
+      ? '<span class="video-card__flag badge badge-short">Short</span>'
+      : '';
 
-  return `<article class="video-card" data-video-id="${escapeAttr(video.id)}">
-    <a class="video-card__thumb" href="${href}" aria-label="Assistir: ${escapeAttr(video.title)}">
+  return `<article class="video-card${vertical ? ' video-card--vertical' : ''}" data-video-id="${escapeAttr(video.id)}">
+    <a class="video-card__thumb${vertical ? ' is-vertical' : ''}" href="${href}" aria-label="Assistir: ${escapeAttr(video.title)}">
       <img src="${escapeAttr(thumb.src)}" data-fallback="${escapeAttr(thumb.fallback)}" alt="" loading="lazy" decoding="async">
       <span class="video-card__shade" aria-hidden="true"></span>
       <span class="video-card__play" aria-hidden="true">${icon('play', { size: 26 })}</span>
-      ${video.demo ? '<span class="video-card__flag badge badge-demo">Demonstração</span>' : ''}
+      ${flag}
       ${duration ? `<span class="duration-badge">${escapeHtml(duration)}</span>` : ''}
     </a>
     <div class="video-card__body">
@@ -78,8 +85,9 @@ export function relatedCard(video, channel) {
   const href = `/watch/${encodeURIComponent(video.id)}`;
   const thumb = thumbnailInfo(video);
   const duration = formatDuration(video.duration);
+  const vertical = isVerticalVideo(video);
   return `<a class="related-card" href="${href}">
-    <span class="related-card__thumb">
+    <span class="related-card__thumb${vertical ? ' is-vertical' : ''}">
       <img src="${escapeAttr(thumb.src)}" data-fallback="${escapeAttr(thumb.fallback)}" alt="" loading="lazy" decoding="async">
       ${duration ? `<span class="duration-badge duration-badge--sm">${escapeHtml(duration)}</span>` : ''}
     </span>

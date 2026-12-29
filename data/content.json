@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T18:38:00.000Z",
+  "updatedAt": "2026-12-29T23:20:00.000Z",
   "channel": {
     "name": "Fênix Flix",
     "handle": "@fenixflix",
@@ -20,55 +20,23 @@
   },
   "videos": [
     {
-      "id": "demo-big-buck-bunny",
-      "title": "Big Buck Bunny — curta de animação da Blender",
-      "description": "Um coelho gigante e bonachão decide dar uma lição em três roedores que vivem implicando com ele. Produzido pela Blender Foundation e distribuído como filme aberto (Creative Commons).\n\nEste é um vídeo de demonstração do Fênix Tube. Você pode excluí-lo pelo Estúdio quando quiser.",
-      "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "id": "instalacao-fenix",
+      "title": "Instalação Fenix",
+      "description": "Instalação do Fênix Flix no Kodi — o melhor do cinema na sua TV.\n\nAcompanhe o passo a passo para instalar e configurar o add-on no seu dispositivo.",
+      "videoUrl": "https://youtu.be/kmkBvfDlc9U",
       "thumbnail": "",
-      "duration": 635,
-      "category": "Animação",
+      "duration": 201,
+      "category": "Tutoriais",
       "tags": [
-        "demonstração",
-        "animação",
-        "curta-metragem",
-        "blender"
+        "kodi",
+        "add-on",
+        "fênix flix",
+        "instalação",
+        "tutorial"
       ],
-      "publishedAt": "2026-12-27T15:00:00.000Z",
-      "demo": true
-    },
-    {
-      "id": "demo-sintel",
-      "title": "Sintel — a jornada de uma guerreira em busca de seu dragão",
-      "description": "Depois de salvar um filhote de dragão ferido, a guerreira Sintel parte em uma longa jornada para reencontrá-lo. Um curta de fantasia da Blender Foundation, também distribuído como filme aberto (Creative Commons).\n\nEste é um vídeo de demonstração do Fênix Tube. Você pode excluí-lo pelo Estúdio quando quiser.",
-      "videoUrl": "https://www.youtube.com/watch?v=eRsGyueVLvQ",
-      "thumbnail": "",
-      "duration": 888,
-      "category": "Animação",
-      "tags": [
-        "demonstração",
-        "fantasia",
-        "curta-metragem",
-        "blender"
-      ],
-      "publishedAt": "2026-12-24T15:00:00.000Z",
-      "demo": true
-    },
-    {
-      "id": "demo-elephants-dream",
-      "title": "Elephants Dream — o primeiro filme aberto da Blender",
-      "description": "Em uma máquina estranha e gigantesca, dois personagens descobrem um mundo surreal cheio de mecanismos, fios e perigos. Foi o primeiro filme aberto produzido pela Blender Foundation (Creative Commons).\n\nEste é um vídeo de demonstração do Fênix Tube. Você pode excluí-lo pelo Estúdio quando quiser.",
-      "videoUrl": "https://www.youtube.com/watch?v=TLkA0RELQ1g",
-      "thumbnail": "",
-      "duration": 654,
-      "category": "Animação",
-      "tags": [
-        "demonstração",
-        "ficção",
-        "curta-metragem",
-        "blender"
-      ],
-      "publishedAt": "2026-12-21T15:00:00.000Z",
-      "demo": true
+      "publishedAt": "2019-10-21T18:48:16.000Z",
+      "vertical": false,
+      "demo": false
     }
   ]
 }

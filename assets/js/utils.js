@@ -229,6 +229,7 @@ function parseStartParam(value) {
 /**
  * Identifica a origem do vídeo: YouTube, Vimeo, arquivo direto ou caminho local.
  * Retorna { kind: 'youtube' | 'vimeo' | 'file' | 'unknown' | 'none', ... }.
+ * Links do YouTube Shorts (/shorts/ID) também retornam short: true.
  */
 export function resolveVideoSource(rawValue) {
   const raw = String(rawValue ?? '').trim();
@@ -251,6 +252,7 @@ export function resolveVideoSource(rawValue) {
 
   const host = url.hostname.toLowerCase().replace(/^(www|m|music)\./, '');
   let youtubeId = null;
+  let youtubeShort = false;
 
   if (host === 'youtu.be') {
     youtubeId = url.pathname.split('/').filter(Boolean)[0] || null;
@@ -258,8 +260,9 @@ export function resolveVideoSource(rawValue) {
     if (url.pathname === '/watch') {
       youtubeId = url.searchParams.get('v');
     } else {
-      const match = url.pathname.match(/^\/(?:shorts|embed|live|v)\/([^/?#]+)/);
-      youtubeId = match ? match[1] : null;
+      const match = url.pathname.match(/^\/(shorts|embed|live|v)\/([^/?#]+)/);
+      youtubeId = match ? match[2] : null;
+      youtubeShort = Boolean(match && match[1] === 'shorts');
     }
   }
 
@@ -272,9 +275,10 @@ export function resolveVideoSource(rawValue) {
       return {
         kind: 'youtube',
         id,
+        short: youtubeShort,
         src: `https://www.youtube.com/watch?v=${id}${start > 0 ? `&t=${start}s` : ''}`,
         embed: `https://www.youtube-nocookie.com/embed/${id}?${embedParams.toString()}`,
-        thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        thumb: `https://i.ytimg.com/vi/${id}/${youtubeShort ? 'oar2' : 'hqdefault'}.jpg`,
         start,
         label: 'YouTube',
       };
@@ -324,6 +328,14 @@ export function getThumbnail(video) {
   return '';
 }
 
+/** Indica se o vídeo deve usar o formato vertical (Short, 9:16). */
+export function isVerticalVideo(video) {
+  if (!video) return false;
+  if (typeof video.vertical === 'boolean') return video.vertical;
+  const source = resolveVideoSource(video.videoUrl);
+  return source.kind === 'youtube' && Boolean(source.short);
+}
+
 export function hashString(value) {
   let hash = 2166136261;
   const text = String(value ?? '');
@@ -370,6 +382,31 @@ export function fallbackThumb(video = {}) {
   const [bg, bg2, accent, light] = palette;
   const pill = cleanText(video.category, 22).toUpperCase() || 'FÊNIX TUBE';
   const title = cleanText(video.title, 90) || 'Vídeo do Fênix Tube';
+
+  if (isVerticalVideo(video)) {
+    const vLines = wrapSvgText(title, 20, 3);
+    const vText = vLines
+      .map((line, index) => `<text x="26" y="${496 + index * 38}" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">${escapeHtml(line)}</text>`)
+      .join('');
+    const vSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="360" y2="640" gradientUnits="userSpaceOnUse"><stop stop-color="${bg}"/><stop offset="1" stop-color="${bg2}"/></linearGradient>
+<radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(290 40) rotate(135) scale(320 300)"><stop stop-color="${accent}" stop-opacity=".78"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="360" height="640" fill="url(#bg)"/>
+<rect width="360" height="640" fill="url(#glow)"/>
+<g fill="none" stroke="${light}" stroke-opacity=".18"><circle cx="312" cy="74" r="92" stroke-width="2"/><circle cx="312" cy="74" r="148" stroke-width="1.5" stroke-dasharray="4 12"/></g>
+<g opacity=".14" fill="${light}" transform="translate(198 232) scale(4.4)"><path d="M33 6.5c1.4 7.4 11.7 12.7 11.7 25.7 0 12.6-6.2 24-17.3 25.3C18.8 56.2 14 48.6 14 39.4c0-6.5 3.4-10.8 8-15.4.3 4.6 2.2 7.6 5.2 9.5C26.5 24 29.4 14.4 33 6.5Z"/></g>
+<g transform="translate(24 70)"><rect width="${Math.max(118, pill.length * 10 + 34)}" height="32" rx="16" fill="#000000" fill-opacity=".32" stroke="${light}" stroke-opacity=".28"/><text x="17" y="21" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="${light}">${escapeHtml(pill)}</text></g>
+<text x="336" y="54" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2" fill="#ffffff" fill-opacity=".55">FÊNIX TUBE</text>
+<circle cx="180" cy="300" r="54" fill="#0b0b0f" fill-opacity=".45"/>
+<circle cx="180" cy="300" r="47" fill="#ffffff"/>
+<path d="M166 278.5v43c0 2.8 3.1 4.5 5.4 2.9l33-21.5c2.1-1.4 2.1-4.4 0-5.8l-33-21.5c-2.3-1.6-5.4.1-5.4 2.9Z" fill="${bg2}"/>
+${vText}
+</svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(vSvg)}`;
+  }
+
   const lines = wrapSvgText(title, 28, 2);
   const textLines = lines
     .map((line, index) => `<text x="44" y="${274 + index * 38}" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" fill="#ffffff">${escapeHtml(line)}</text>`)
@@ -502,6 +539,7 @@ export function normalizeContent(raw) {
         category: cleanText(item.category, 40),
         tags: parseTags(Array.isArray(item.tags) ? item.tags : []),
         publishedAt: normalizeIsoDate(item.publishedAt, new Date(0).toISOString()),
+        vertical: typeof item.vertical === 'boolean' ? item.vertical : Boolean(resolveVideoSource(videoUrl).short),
         demo: Boolean(item.demo),
       });
     }

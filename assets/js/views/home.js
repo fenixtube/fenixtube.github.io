@@ -4,6 +4,7 @@ import {
   escapeHtml,
   escapeAttr,
   thumbnailInfo,
+  isVerticalVideo,
   formatDuration,
   formatRelativeDate,
   sortVideos,
@@ -50,6 +51,7 @@ export function renderHome(ctx) {
   const channel = content.channel;
 
   const thumb = thumbnailInfo(featured);
+  const featuredVertical = isVerticalVideo(featured);
   const featuredDuration = formatDuration(featured.duration);
   const desc = truncate((featured.description || 'Assista agora no Fênix Tube.').replace(/\s+/g, ' ').trim(), 230);
   const featuredHref = `/watch/${encodeURIComponent(featured.id)}`;
@@ -71,11 +73,11 @@ export function renderHome(ctx) {
         <a class="btn btn-ghost btn-lg" href="/videos">Explorar vídeos ${icon('arrowRight', { size: 16 })}</a>
       </div>
     </div>
-    <a class="hero__media" href="${featuredHref}" aria-label="Assistir: ${escapeAttr(featured.title)}">
+    <a class="hero__media${featuredVertical ? ' hero__media--vertical' : ''}" href="${featuredHref}" aria-label="Assistir: ${escapeAttr(featured.title)}">
       <img src="${escapeAttr(thumb.src)}" data-fallback="${escapeAttr(thumb.fallback)}" alt="" fetchpriority="high" decoding="async">
       <span class="hero__shade" aria-hidden="true"></span>
       <span class="hero__play" aria-hidden="true">${icon('play', { size: 34 })}</span>
-      ${featured.demo ? '<span class="badge badge-demo hero__flag">Demonstração</span>' : ''}
+      ${featured.demo ? '<span class="badge badge-demo hero__flag">Demonstração</span>' : (featuredVertical ? '<span class="badge badge-short hero__flag">Short</span>' : '')}
       ${featuredDuration ? `<span class="duration-badge duration-badge--lg">${escapeHtml(featuredDuration)}</span>` : ''}
     </a>
   </section>`;

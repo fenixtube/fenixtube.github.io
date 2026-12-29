@@ -10,6 +10,7 @@ import {
   getCategories,
   localMediaPaths,
   thumbnailInfo,
+  isVerticalVideo,
   formatDuration,
   formatDateShort,
   videoSourceLabel,
@@ -61,10 +62,11 @@ function statsHtml(videos) {
 function rowHtml(video, channel) {
   const thumb = thumbnailInfo(video);
   const duration = formatDuration(video.duration);
+  const vertical = isVerticalVideo(video);
   const watchHref = `/watch/${encodeURIComponent(video.id)}`;
   const editHref = `/studio/editar/${encodeURIComponent(video.id)}`;
   return `<article class="studio-row" data-row-id="${escapeAttr(video.id)}">
-    <a class="studio-row__thumb" href="${watchHref}" target="_blank" rel="noopener" aria-label="Ver vídeo: ${escapeAttr(video.title)}">
+    <a class="studio-row__thumb${vertical ? ' is-vertical' : ''}" href="${watchHref}" target="_blank" rel="noopener" aria-label="Ver vídeo: ${escapeAttr(video.title)}">
       <img src="${escapeAttr(thumb.src)}" data-fallback="${escapeAttr(thumb.fallback)}" alt="" loading="lazy" decoding="async">
       ${duration ? `<span class="duration-badge duration-badge--sm">${escapeHtml(duration)}</span>` : ''}
     </a>
@@ -72,6 +74,7 @@ function rowHtml(video, channel) {
       <div class="studio-row__title-row">
         <h3 class="studio-row__title">${escapeHtml(video.title)}</h3>
         ${video.demo ? '<span class="badge badge-demo">Demonstração</span>' : ''}
+        ${vertical ? '<span class="badge badge-short">Short</span>' : ''}
         ${video.category ? `<span class="badge badge-category">${escapeHtml(video.category)}</span>` : ''}
       </div>
       <p class="studio-row__meta">Publicado em ${escapeHtml(formatDateShort(video.publishedAt))} · ${escapeHtml(videoSourceLabel(video))}${duration ? ` · ${escapeHtml(duration)}` : ''}</p>
@@ -222,6 +225,6 @@ function studioHeadNotice(published) {
   }
   return `<div class="studio-tip">
     <span aria-hidden="true">${icon('info', { size: 17 })}</span>
-    <span>Dica: publique vídeos seus e remova as demonstrações quando quiser. O catálogo aceita links do YouTube, Vimeo, arquivos diretos e arquivos enviados de até ${CONFIG.maxVideoUploadMb} MB.</span>
+    <span>Dica: o catálogo aceita links do YouTube (incluindo Shorts), Vimeo, arquivos diretos e arquivos enviados de até ${CONFIG.maxVideoUploadMb} MB.</span>
   </div>`;
 }

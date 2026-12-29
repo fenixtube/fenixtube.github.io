@@ -17,6 +17,7 @@ import {
   isLocalMediaPath,
   fallbackThumb,
   thumbnailInfo,
+  isVerticalVideo,
   extensionOf,
   formatFileSize,
   localMediaPaths,
@@ -52,15 +53,16 @@ function makeUniqueId(title, videos) {
 
 function captureVideoFrame(video) {
   try {
-    const canvas = document.createElement('canvas');
-    canvas.width = 640;
-    canvas.height = 360;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return Promise.resolve(null);
     const vw = video.videoWidth || 16;
     const vh = video.videoHeight || 9;
+    const vertical = vh > vw;
+    const canvas = document.createElement('canvas');
+    canvas.width = vertical ? 360 : 640;
+    canvas.height = vertical ? 640 : 360;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return Promise.resolve(null);
     const srcRatio = vw / vh;
-    const dstRatio = 16 / 9;
+    const dstRatio = canvas.width / canvas.height;
     let sx = 0;
     let sy = 0;
     let sw = vw;
@@ -93,6 +95,8 @@ function inspectVideoFile(file) {
     let settled = false;
     let duration = null;
     let thumbBlob = null;
+    let vertical = false;
+    let hasDimensions = false;
     let capturing = false;
 
     const finish = (warning = '') => {
@@ -106,7 +110,7 @@ function inspectVideoFile(file) {
         /* ignora */
       }
       URL.revokeObjectURL(objectUrl);
-      resolve({ duration, thumbBlob, warning });
+      resolve({ duration, thumbBlob, warning, vertical, hasDimensions });
     };
 
     const timer = setTimeout(() => {
@@ -133,6 +137,10 @@ function inspectVideoFile(file) {
       finish('Não foi possível analisar o arquivo neste navegador. O upload continua disponível, mas a duração e a capa automática podem ficar vazias.');
     });
     video.addEventListener('loadedmetadata', () => {
+      if (video.videoWidth && video.videoHeight) {
+        hasDimensions = true;
+        vertical = video.videoHeight > video.videoWidth;
+      }
       const rawDuration = Number(video.duration);
       if (Number.isFinite(rawDuration) && rawDuration > 0) {
         duration = Math.round(rawDuration);
@@ -188,6 +196,7 @@ function studioFormHtml({ video, content, editing, login }) {
   const urlValue = video && initialMode === 'link' ? video.videoUrl : '';
   const initialThumb = formThumbInitial(video);
   const initialDuration = video?.duration ? formatDuration(video.duration) : '';
+  const initialVertical = isVerticalVideo(video);
   const titleValue = video?.title || '';
   const descriptionValue = video?.description || '';
   const existingFileName = editingLocalFile ? existingFileNameFromPath(video.videoUrl) : '';
@@ -278,13 +287,22 @@ function studioFormHtml({ video, content, editing, login }) {
             <div class="file-status" data-file-status aria-live="polite" hidden></div>
             <p class="field-hint">O arquivo é gravado em <code>media/videos/</code> no repositório do GitHub. Para vídeos longos ou maiores que ${CONFIG.maxVideoUploadMb} MB, use YouTube, Vimeo ou outro link direto na aba <strong>Link externo</strong>.</p>
           </div>
+
+          <label class="check-field" for="vVertical">
+            <input id="vVertical" name="vertical" type="checkbox"${initialVertical ? ' checked' : ''}>
+            <span class="check-field__box" aria-hidden="true">${icon('check', { size: 14 })}</span>
+            <span class="check-field__text">
+              <strong>Vídeo vertical (Short)</strong>
+              <span>Formato 9:16 para Shorts, Reels e vídeos em pé. Links do YouTube Shorts e arquivos verticais ativam esta opção automaticamente.</span>
+            </span>
+          </label>
         </section>
       </div>
 
       <aside class="studio-form__side">
         <section class="form-card preview-card" aria-labelledby="previewCardTitle">
           <h2 class="form-card__title" id="previewCardTitle">Prévia no site</h2>
-          <div class="form-preview">
+          <div class="form-preview${initialVertical ? ' is-vertical' : ''}" id="formPreview">
             <div class="form-preview__thumb">
               <img id="thumbPreview" src="${escapeAttr(initialThumb.src)}" data-fallback="${escapeAttr(initialThumb.fallback)}" alt="">
               <span class="form-preview__play" aria-hidden="true">${icon('play', { size: 24 })}</span>
@@ -306,7 +324,7 @@ function studioFormHtml({ video, content, editing, login }) {
             <p class="form-card__sub">Opcional. Sem capa personalizada, usamos a miniatura automática.</p>
           </div>
           <div class="thumb-edit">
-            <div class="thumb-edit__preview">
+            <div class="thumb-edit__preview${initialVertical ? ' is-vertical' : ''}">
               <img id="thumbEditPreview" src="${escapeAttr(initialThumb.src)}" data-fallback="${escapeAttr(initialThumb.fallback)}" alt="Prévia da capa">
             </div>
             <div class="thumb-edit__actions">
@@ -344,6 +362,9 @@ function mountStudioForm({ root, video, editing, token }) {
     tags: $('#vTags'),
     url: $('#vUrl'),
     file: $('#vFile'),
+    vertical: $('#vVertical'),
+    formPreview: $('#formPreview'),
+    thumbEditBox: $('.thumb-edit__preview'),
     thumbFile: $('#vThumbFile'),
     dropzone: $('#dropzone'),
     submit: $('#submitVideoBtn'),
@@ -359,10 +380,14 @@ function mountStudioForm({ root, video, editing, token }) {
   };
 
   const editingLocalFile = Boolean(video && isLocalMediaPath(video.videoUrl, 'videos'));
+  const initialSource = resolveVideoSource(video?.videoUrl || '');
+  const initialUrlShort = initialSource.kind === 'youtube' && Boolean(initialSource.short);
   const state = {
     editing: Boolean(editing),
     existingVideo: video || null,
     sourceMode: editingLocalFile ? 'file' : 'link',
+    verticalAuto: initialUrlShort && isVerticalVideo(video),
+    lastUrlShort: initialUrlShort,
     newFile: null,
     analyzing: false,
     analysisToken: 0,
@@ -436,6 +461,7 @@ function mountStudioForm({ root, video, editing, token }) {
       title: el.title.value.trim() || 'Seu vídeo',
       category: el.category.value.trim(),
       videoUrl: '',
+      vertical: Boolean(el.vertical?.checked),
     });
   }
 
@@ -493,13 +519,34 @@ function mountStudioForm({ root, video, editing, token }) {
 
   function updatePreview() {
     if (el.titlePreview) el.titlePreview.textContent = el.title.value.trim() || 'Título do vídeo';
+    const vertical = Boolean(el.vertical?.checked);
+    if (el.formPreview) el.formPreview.classList.toggle('is-vertical', vertical);
+    if (el.thumbEditBox) el.thumbEditBox.classList.toggle('is-vertical', vertical);
     updateThumbPreview();
     updateDurationPreview();
   }
 
   /* ------------------------------ URL ------------------------------- */
 
+  function syncVerticalFromUrl() {
+    if (!el.vertical) return;
+    const resolved = resolveVideoSource(el.url.value.trim());
+    const isShort = resolved.kind === 'youtube' && Boolean(resolved.short);
+    if (isShort === state.lastUrlShort) return;
+    state.lastUrlShort = isShort;
+    if (isShort) {
+      if (!el.vertical.checked) {
+        el.vertical.checked = true;
+        state.verticalAuto = true;
+      }
+    } else if (state.verticalAuto) {
+      el.vertical.checked = false;
+      state.verticalAuto = false;
+    }
+  }
+
   function updateUrlStatus() {
+    syncVerticalFromUrl();
     if (!el.statusBox) return;
     const raw = el.url.value.trim();
     el.statusBox.className = 'source-status';
@@ -515,7 +562,9 @@ function mountStudioForm({ root, video, editing, token }) {
     const resolved = resolveVideoSource(raw);
     if (resolved.kind === 'youtube' || resolved.kind === 'vimeo' || resolved.kind === 'file') {
       const label = resolved.kind === 'youtube'
-        ? 'YouTube detectado — a capa será preenchida automaticamente.'
+        ? (resolved.short
+          ? 'YouTube Shorts detectado — vídeo vertical (9:16) com capa automática.'
+          : 'YouTube detectado — a capa será preenchida automaticamente.')
         : resolved.kind === 'vimeo'
           ? 'Vimeo detectado.'
           : 'Link direto de vídeo detectado.';
@@ -634,6 +683,11 @@ function mountStudioForm({ root, video, editing, token }) {
       state.autoThumbBlob = result.thumbBlob;
       state.autoThumbUrl = URL.createObjectURL(result.thumbBlob);
     }
+    if (result.hasDimensions && el.vertical) {
+      el.vertical.checked = Boolean(result.vertical);
+      state.verticalAuto = true;
+      updatePreview();
+    }
     state.newFileWarning = result.warning || (!result.duration ? 'Não foi possível obter a duração automaticamente. Preencha o campo Duração se quiser exibi-la.' : '');
     if (state.newFileWarning) {
       updateFileStatus(state.newFileWarning, 'warn');
@@ -749,6 +803,10 @@ function mountStudioForm({ root, video, editing, token }) {
   el.url.addEventListener('input', () => {
     clearFieldError('videoUrl');
     updateUrlStatus();
+    updatePreview();
+  });
+  el.vertical?.addEventListener('change', () => {
+    state.verticalAuto = false;
     updatePreview();
   });
 
@@ -911,6 +969,7 @@ function mountStudioForm({ root, video, editing, token }) {
           category: fields.category,
           tags: fields.tags,
           publishedAt: previous ? previous.publishedAt : new Date().toISOString(),
+          vertical: Boolean(el.vertical?.checked),
           demo: previous ? Boolean(previous.demo) : false,
         };
         const videos = state.editing

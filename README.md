@@ -20,6 +20,9 @@ e excluir vídeos sem precisar mexer em código.
 - Página **Assistir** com player incorporado (YouTube/Vimeo), player nativo para
   arquivos e links diretos, descrição, tags, vídeos relacionados e
   compartilhamento (WhatsApp, X, Facebook, Telegram, e-mail e cópia do link).
+- Suporte a **vídeos verticais (Shorts, 9:16)**: links `/shorts/` do YouTube e
+  arquivos verticais são detectados automaticamente e ganham capa, cartões,
+  destaque e player no formato em pé, com selo **Short**.
 - Página do canal com capa, avatar, bio, estatísticas e links.
 - **Estúdio** (`/studio`) protegido por token do GitHub para publicar e gerenciar
   o catálogo.
@@ -53,7 +56,7 @@ logs. Para revogar o acesso, use **Sair** no Estúdio ou apague o token no GitHu
 
 | Origem | Exemplos | Onde fica o arquivo |
 | --- | --- | --- |
-| YouTube | `youtube.com/watch?v=…`, `youtu.be/…`, Shorts, embed, live, com `t=` para iniciar em um tempo | Nada é enviado; usa o player do YouTube e a capa automática `i.ytimg.com` |
+| YouTube | `youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…` (vertical), embed, live, com `t=` para iniciar em um tempo | Nada é enviado; usa o player do YouTube e a capa automática `i.ytimg.com` |
 | Vimeo | `vimeo.com/123456789` | Nada é enviado; usa o player do Vimeo |
 | Link direto | URL terminada em `.mp4`, `.m4v`, `.webm`, `.ogv`, `.ogg` ou `.mov` | O arquivo continua no servidor de origem |
 | Arquivo enviado | MP4, M4V, WebM, OGV, OGG ou MOV de até **50 MB** | `media/videos/{id}.{ext}` no repositório |
@@ -61,7 +64,10 @@ logs. Para revogar o acesso, use **Sair** no Estúdio ou apague o token no GitHu
 Capas personalizadas (JPG, PNG, WebP ou GIF de até **5 MB**) são salvas em
 `media/thumbs/{id}.{ext}`. Sem capa personalizada, o Estúdio usa a miniatura do
 YouTube, o quadro capturado automaticamente do arquivo enviado ou uma arte
-gerada com o título e a categoria do vídeo.
+gerada com o título e a categoria do vídeo. Para arquivos verticais, o quadro
+capturado e a arte gerada já saem em 9:16 (360×640). O Estúdio também traz a
+opção **Vídeo vertical (Short)**, marcada sozinha ao colar um link do YouTube
+Shorts ou ao enviar um arquivo em pé — dá para ajustar manualmente se preciso.
 
 > Dica: links do YouTube, Vimeo e links diretos não ocupam espaço no
 > repositório e são a melhor opção para vídeos longos. O limite de 50 MB para
@@ -86,9 +92,9 @@ gerada com o título e a categoria do vídeo.
   ambiente local, tenta o `raw.githubusercontent.com` como reserva caso o
   arquivo do Pages esteja temporariamente indisponível.
 
-Os três vídeos iniciais (Big Buck Bunny, Sintel e Elephants Dream, da Blender
-Foundation) são demonstrações marcadas com `"demo": true`. Remova todos de uma
-vez no Estúdio pelo botão **Remover demonstrações**.
+O catálogo traz o vídeo **Instalação Fenix** do canal. O campo `"demo": true`
+continua disponível para marcar demonstrações (elas aparecem com selo próprio e
+podem ser removidas de uma vez no Estúdio pelo botão **Remover demonstrações**).
 
 ## Estrutura do projeto
 
@@ -167,6 +173,7 @@ O arquivo `data/content.json` pode ser editado diretamente no GitHub. O schema �
       "category": "Tutoriais",
       "tags": ["kodi", "add-on"],
       "publishedAt": "2026-12-29T15:00:00.000Z",
+      "vertical": false,
       "demo": false
     }
   ]
@@ -183,6 +190,8 @@ Regras aplicadas ao carregar o catálogo:
 - `publishedAt`: data em ISO 8601.
 - `category`: texto livre; categorias viram filtros e chips automaticamente.
 - `tags`: lista de textos (até 12).
+- `vertical`: `true` exibe o vídeo em formato vertical 9:16 (Short). Links
+  `/shorts/` do YouTube ativam o formato automaticamente mesmo sem o campo.
 - `demo`: `true` marca o vídeo como demonstração (aparece com selo e pode ser
   removido em lote no Estúdio).
 - Links do canal (`channel.links`) aceitam apenas `http://` ou `https://`; a
@@ -191,7 +200,7 @@ Regras aplicadas ao carregar o catálogo:
 ## Desenvolvimento local
 
 Não há etapa de build: os arquivos são servidos como estão. Para testar rotas
-diretas como `/watch/demo-big-buck-bunny`, use o servidor incluído (ele devolve
+diretas como `/watch/instalacao-fenix`, use o servidor incluído (ele devolve
 o app para rotas da SPA, sem cache):
 
 ```bash

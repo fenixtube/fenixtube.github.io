@@ -4,6 +4,7 @@ import {
   escapeAttr,
   resolveVideoSource,
   thumbnailInfo,
+  isVerticalVideo,
   formatDuration,
   formatDateLong,
   formatRelativeDate,
@@ -42,9 +43,10 @@ function mimeFor(src) {
 function playerHtml(video) {
   const source = resolveVideoSource(video.videoUrl);
   const title = escapeAttr(video.title);
+  const verticalClass = isVerticalVideo(video) ? ' player--vertical' : '';
 
   if (source.kind === 'youtube' || source.kind === 'vimeo') {
-    return `<div class="player player--embed">
+    return `<div class="player player--embed${verticalClass}">
       <iframe
         class="player__frame"
         src="${escapeAttr(source.embed)}"
@@ -59,7 +61,7 @@ function playerHtml(video) {
   if (source.kind === 'file') {
     const thumb = thumbnailInfo(video);
     const mime = mimeFor(source);
-    return `<div class="player player--file">
+    return `<div class="player player--file${verticalClass}">
       <video id="ftPlayer" class="player__video" controls playsinline preload="metadata" poster="${escapeAttr(thumb.src)}">
         <source src="${escapeAttr(source.src)}"${mime ? ` type="${mime}"` : ''}>
         Seu navegador não conseguiu reproduzir este vídeo. <a href="${escapeAttr(source.src)}" target="_blank" rel="noopener noreferrer">Abrir o arquivo diretamente</a>.
@@ -76,7 +78,7 @@ function playerHtml(video) {
   const external = isSafeHttpUrl(video.videoUrl)
     ? `<a class="btn btn-ghost" href="${escapeAttr(video.videoUrl)}" target="_blank" rel="noopener noreferrer">${icon('external', { size: 16 })} Abrir link do vídeo</a>`
     : '';
-  return `<div class="player player--missing">
+  return `<div class="player player--missing${verticalClass}">
     <div class="player__missing">
       <span class="player__error-icon" aria-hidden="true">${icon('alert', { size: 32 })}</span>
       <strong>Vídeo indisponível</strong>
@@ -123,6 +125,7 @@ export function renderWatch(ctx) {
   const related = sortRelated(sortVideos(content.videos, 'recentes'), video).slice(0, 8);
   const duration = formatDuration(video.duration);
   const tags = video.tags || [];
+  const vertical = isVerticalVideo(video);
 
   const html = `<div class="watch-layout">
     <div class="watch-main">
@@ -131,6 +134,7 @@ export function renderWatch(ctx) {
       <header class="watch-head">
         <div class="watch-badges">
           ${video.demo ? '<span class="badge badge-demo">Demonstração</span>' : ''}
+          ${vertical ? '<span class="badge badge-short">Short</span>' : ''}
           ${video.category ? `<a class="badge badge-category" href="/videos?categoria=${encodeURIComponent(video.category)}">${escapeHtml(video.category)}</a>` : ''}
           ${duration ? `<span class="badge badge-muted">${icon('clock', { size: 14 })} ${escapeHtml(duration)}</span>` : ''}
         </div>

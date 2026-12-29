@@ -117,6 +117,14 @@
   transform: scale(1.035);
 }
 
+.hero__media--vertical {
+  width: 100%;
+  max-width: 330px;
+  margin-inline: auto;
+  justify-self: center;
+  aspect-ratio: 9 / 16;
+}
+
 .hero__shade {
   position: absolute;
   inset: 0;
@@ -310,6 +318,16 @@
 
 .video-card:hover .video-card__thumb img {
   transform: scale(1.045);
+}
+
+.video-card--vertical {
+  width: 100%;
+  max-width: 236px;
+  justify-self: center;
+}
+
+.video-card__thumb.is-vertical {
+  aspect-ratio: 9 / 16;
 }
 
 .video-card__shade {
@@ -583,6 +601,13 @@
   background: #000;
   box-shadow: var(--shadow-md);
   isolation: isolate;
+}
+
+.player--vertical {
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
 }
 
 .player__frame,
@@ -888,6 +913,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.related-card__thumb.is-vertical {
+  width: 92px;
+  aspect-ratio: 9 / 16;
 }
 
 .related-card__body {
@@ -1755,6 +1785,10 @@
 
   .hero__desc {
     max-width: 68ch;
+  }
+
+  .hero__media--vertical {
+    max-width: 260px;
   }
 
   .channel-banner {
