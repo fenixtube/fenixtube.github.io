@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T23:20:00.000Z",
+  "updatedAt": "2026-12-30T16:24:17.926Z",
   "channel": {
     "name": "Fênix Flix",
     "handle": "@fenixflix",
@@ -23,9 +23,9 @@
       "id": "instalacao-fenix",
       "title": "Instalação Fenix",
       "description": "Instalação do Fênix Flix no Kodi — o melhor do cinema na sua TV.\n\nAcompanhe o passo a passo para instalar e configurar o add-on no seu dispositivo.",
-      "videoUrl": "https://youtu.be/kmkBvfDlc9U",
+      "videoUrl": "https://youtu.be/nZAWn3-jpIc",
       "thumbnail": "",
-      "duration": 201,
+      "duration": 58,
       "category": "Tutoriais",
       "tags": [
         "kodi",
@@ -34,7 +34,7 @@
         "instalação",
         "tutorial"
       ],
-      "publishedAt": "2019-10-21T18:48:16.000Z",
+      "publishedAt": "2026-12-30T16:16:56.000Z",
       "vertical": false,
       "demo": false
     }
