@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T16:24:17.926Z",
+  "updatedAt": "2026-12-30T16:59:19.179Z",
   "channel": {
     "name": "Fênix Flix",
     "handle": "@fenixflix",
@@ -19,6 +19,26 @@
     ]
   },
   "videos": [
+    {
+      "id": "apresentacao-addon-fenix-flix",
+      "title": "Apresentação - Addon Fênix Flix",
+      "description": "O Fênix Flix reúne filmes, séries, desenhos, animes, novelas e canais ao vivo em uma interface Firebrick, direto no seu Kodi. Gratuito para começar, com opção Premium para uma experiência sem interrupções.\n\n🐦‍🔥 Como instalar o addon Fênix\n\n🌐 Site: https://teamfenix.duckdns.org\n\n🛍️ Download do ZIP do repositório:\n🔗 https://is.gd/repofenixflix",
+      "videoUrl": "https://youtu.be/XdxR5Foy7d8",
+      "thumbnail": "",
+      "duration": 138,
+      "category": "Kodi & Add-ons",
+      "tags": [
+        "kodi",
+        "add-on",
+        "fênix flix",
+        "apresentação",
+        "firebrick",
+        "team fênix"
+      ],
+      "publishedAt": "2026-12-30T16:56:25.000Z",
+      "vertical": false,
+      "demo": false
+    },
     {
       "id": "instalacao-fenix",
       "title": "Instalação Fenix",
